@@ -1,6 +1,9 @@
 #ifndef SPHERE_H
 #define SPHERE_H
 
+#include "Ray.h"
+
+#include <cmath>
 #include <memory>
 
 using namespace std;
@@ -40,15 +43,31 @@ public:
 HitResult Sphere::hit(Ray& ray, float min_t, float max_t)
 {
     HitResult hit_result;
-    /* TODO: 2. compute ray hit information on the sphere
-    
-    
-    // and fill in hit result
-    hit_result.m_isHit = ...;
-    hit_result.m_t = ...;
-    hit_result.m_hitPos = ...;
-    hit_result.m_hitNormal = ...;
-    hit_result.m_hitMaterial = ...;*/
+    const Vector3D offset = ray.origin() - m_center;
+    const Vector3D direction = ray.direction();
+
+    const float a = dot(direction, direction);
+    const float b = 2.0f * dot(offset, direction);
+    const float c = dot(offset, offset) - m_radius * m_radius;
+    const float discriminant = b * b - 4.0f * a * c;
+    if (a == 0.0f || discriminant < 0.0f)
+        return hit_result;
+
+    // Try the closer intersection first.
+    const float root = std::sqrt(discriminant);
+    float t = (-b - root) / (2.0f * a);
+    if (t < min_t || t > max_t)
+    {
+        t = (-b + root) / (2.0f * a);
+        if (t < min_t || t > max_t)
+            return hit_result;
+    }
+
+    hit_result.m_isHit = true;
+    hit_result.m_t = t;
+    hit_result.m_hitPos = ray.at(t);
+    hit_result.m_hitNormal = (hit_result.m_hitPos - m_center) / m_radius;
+    hit_result.m_hitMaterial = m_pMaterial;
     return hit_result;
 }
 

@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <fstream>
-#include <string>
 
 void write_color_to_file(std::ostream &out, Vector3D pixel_color, int samples_per_pixel)
 {
@@ -57,15 +56,9 @@ int main()
     //world.generate_scene_multi_specular();
     //world.generate_scene_all();
    
-    const std::string result_ppm_path = "result.ppm";
+    std::string result_ppm_path = "result.ppm";
     
     std::ofstream fout (result_ppm_path);
-    if (!fout)
-    {
-        std::cerr << "Could not open " << result_ppm_path << " for writing.\n";
-        return 1;
-    }
-
     fout << "P3\n" << width << ' ' << height << "\n255\n";
     for (int j = height-1; j >= 0; --j)
     {
