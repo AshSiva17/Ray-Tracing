@@ -26,10 +26,17 @@ public:
 HitResult World::hit(Ray& ray, float min_t, float max_t)
 {
     HitResult hit_result;
-    
-    // TODO: 3. loop over each sphere in m_spheres
-    // call sphere->hit(...)
-    // hit_result should record the nearest hit
+    float closest_t = max_t;
+    for (const auto& sphere : m_spheres)
+    {
+        HitResult sphere_hit = sphere->hit(ray, min_t, closest_t);
+        if (sphere_hit.m_isHit)
+        {
+            hit_result = sphere_hit;
+            closest_t = sphere_hit.m_t;
+        }
+    }
+
     return hit_result;
 }
 
